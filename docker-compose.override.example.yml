@@ -4,7 +4,8 @@ services:
   api:
     environment:
       ALLOWED_HOSTS: "127.0.0.1"
-      SECRET_KEY: "changeme!"
+      # Required. Generate a value with: openssl rand -base64 48
+      SECRET_KEY: ""
       EMAIL_URL: "smtp://mail:1025"
       STATIC_URL: "http://127.0.0.1:8081/"
       CORS_ORIGIN_WHITELIST: "http://127.0.0.1:8080"
@@ -16,21 +17,22 @@ services:
       SENTRY_DSN: "http://changeme@localhost:9000/1"
       GUNICORN_WORKERS: 2
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data/fixtures/:/fixtures/
 
   static:
     ports:
-      - "8081:80"
+      - "127.0.0.1:8081:80"
 
   ui:
     environment:
       REST_API_URL: "http://127.0.0.1:8000"
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
 
+  # Catches all mails for local use. Anyone who can open it can read them.
   mail:
     image: msztolcman/sendria:v2.2.2.0
     ports:
-      - "1080:1080"
+      - "127.0.0.1:1080:1080"
