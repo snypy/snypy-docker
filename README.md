@@ -24,7 +24,11 @@ The fixtures are located inside `data/fixtures` which is can be maped in the `do
 docker compose run --rm api python manage.py loaddata /fixtures/setup.json
 ```
 
-The current fixture available in the repository contains some dumy data, language configuration and an admin (Usernmae: `admin`, Password: `12345678!`)
+The current fixture available in the repository contains some dumy data, language configuration and an admin user without a password. Set one before the first login:
+
+```bash
+docker compose run --rm api python manage.py changepassword admin
+```
 
 ## Running the REST API locally for development
 

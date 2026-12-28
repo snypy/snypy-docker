@@ -1007,7 +1007,7 @@
 {
     "model": "users.user",
     "fields": {
-        "password": "pbkdf2_sha256$260000$EebAx3nXf1dexLasgavCcr$OR8BPYrSWePXDxV2SB4dDaabmnmgRzb7Zqs3/s6cSs4=",
+        "password": "!set-with-changepassword",
         "last_login": "2021-10-17T13:23:55.876Z",
         "is_superuser": true,
         "username": "admin",
