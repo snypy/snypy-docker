@@ -45,7 +45,7 @@ services:
     build:
       context: ./static/
       args:
-        GIT_HASH: master
+        GIT_HASH: "${API_VERSION}"
       x-bake:
         platforms:
           - linux/i386
@@ -58,7 +58,7 @@ services:
     build:
       context: ./frontend/
       args:
-        GIT_HASH: master
+        GIT_HASH: "${UI_VERSION}"
       x-bake:
         platforms:
           - linux/i386
