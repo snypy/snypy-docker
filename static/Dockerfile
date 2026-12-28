@@ -3,10 +3,10 @@ FROM --platform=$BUILDPLATFORM python:3.12-slim as build
 RUN apt-get update && apt-get install git -y
 ARG GIT_HASH="master"
 WORKDIR /usr/src/app
-RUN git clone https://github.com/nezhar/snypy-backend .
+RUN git clone https://github.com/snypy/snypy-backend .
 RUN git checkout $GIT_HASH
 RUN pip install pip -U
-RUN pip install --no-cache-dir -r requirements/base.txt
+RUN pip install --no-cache-dir .
 
 WORKDIR /usr/src/app/snypy
 ENV SECRET_KEY=static
@@ -21,5 +21,5 @@ ENV RUN_MODE=production
 RUN python manage.py collectstatic --noinput
 
 # https://hub.docker.com/_/nginx
-FROM nginx:1.25-alpine
+FROM nginx:stable-alpine
 COPY --from=build /static /usr/share/nginx/html
