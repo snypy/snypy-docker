@@ -6,6 +6,24 @@
 * Pull container images: `docker compose pull`
 * Start containers: `docker compose up`
 
+### PostgreSQL version
+
+The database runs on PostgreSQL 17. A data volume only works with the major version that created it, so an existing installation may need a different one. Check the version of your volume:
+
+```bash
+docker compose run --rm --no-deps --entrypoint cat db /var/lib/postgresql/data/PG_VERSION
+```
+
+If it is not 17, set the image in your `docker-compose.override.yml` before starting the containers:
+
+```yaml
+services:
+  db:
+    image: postgres:16
+```
+
+PostgreSQL 18 and later are not supported by this setup yet, because their images store the data in a different path.
+
 ## Working with fixtures 
 
 Fixtures can be used in order to speed up the setup of the application.
