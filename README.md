@@ -3,6 +3,7 @@
 ## Setup Application
 
 * Create `docker-compose.override.yml` based on `docker-compose.override.example.yml` on adapt configuration
+* Set a random `SECRET_KEY`, for example from `openssl rand -base64 48`. The API does not start without one
 * Pull container images: `docker compose pull`
 * Start containers: `docker compose up`
 
@@ -92,6 +93,8 @@ server {
 
     location / {
         proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_pass http://127.0.0.1:8080;
         proxy_redirect off;
     }
@@ -105,6 +108,8 @@ server {
 
     location / {
         proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
         proxy_pass http://127.0.0.1:8000;
         proxy_redirect off;
     }
@@ -121,11 +126,11 @@ services:
     environment:
       ALLOWED_HOSTS: "api.snypy.com"
       DEBUG: "False"
-      SECRET_KEY: "SECRET_KEY"
+      SECRET_KEY: "<random value>"
       CORS_ORIGIN_WHITELIST: "https://app.snypy.com"
       REGISTER_VERIFICATION_URL: "https://app.snypy.com/verify-user/"
-      RESET_PASSWORD_VERIFICATION_URL: "http://app.snypy.com/set-password/?token={token}"
-      REGISTER_EMAIL_VERIFICATION_URL: "https:/app.snypy.com/verify-email/"
+      RESET_PASSWORD_VERIFICATION_URL: "https://app.snypy.com/set-password/?token={token}"
+      REGISTER_EMAIL_VERIFICATION_URL: "https://app.snypy.com/verify-email/"
       EMAIL_URL: "smtp+tls://user:pass@provider:587"
     ports:
       - "127.0.0.1:8000:8000"

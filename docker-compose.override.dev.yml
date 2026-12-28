@@ -4,6 +4,7 @@ services:
   api:
     environment:
       DEBUG: "True"
+      SECRET_KEY: "development-only"
       ALLOWED_HOSTS: "localhost"
       EMAIL_URL: "smtp://mail:1025"
       CORS_ORIGIN_WHITELIST: "http://localhost:4200,http://localhost:8080"
@@ -15,7 +16,7 @@ services:
       SENTRY_DSN: "http://changeme@localhost:9000/1"
       RUN_MODE: "development"
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data/fixtures/:/fixtures/
       - ./code/snypy-backend/snypy:/usr/src/app/snypy
@@ -24,7 +25,7 @@ services:
   mail:
     image: msztolcman/sendria:v2.2.2.0
     ports:
-      - "1080:1080"
+      - "127.0.0.1:1080:1080"
 
   static:
     profiles:
@@ -34,4 +35,4 @@ services:
     environment:
       REST_API_URL: "http://localhost:8000"
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"

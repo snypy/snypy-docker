@@ -27,7 +27,7 @@ services:
           - linux/arm64
     environment:
       DEBUG: "False"
-      SECRET_KEY: "secret"
+      # SECRET_KEY has to be set in docker-compose.override.yml
       ALLOWED_HOSTS: "localhost"
       DATABASE_URL: "psql://db-user:db-pass@db:5432/database"
       EMAIL_URL: "smtp://user:pass@mailserver:25"
