@@ -29,5 +29,12 @@ RUN pip install --no-cache-dir -e .
 
 COPY entrypoint.sh /entrypoint.sh
 
+# Run the API as a normal user. It writes to its home (dev dependencies) and to /static (collectstatic).
+RUN useradd --create-home --uid 1000 snypy \
+    && mkdir -p /static \
+    && chown -R snypy:snypy /static /usr/src/app
+ENV PATH="/home/snypy/.local/bin:${PATH}"
+USER snypy
+
 EXPOSE 8000
 ENTRYPOINT ["sh", "/entrypoint.sh"]
